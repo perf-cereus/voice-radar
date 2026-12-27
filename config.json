@@ -1,0 +1,12 @@
+{
+  "appStore": { "enabled": true, "appId": "1551907051", "country": "vn" },
+  "search": {
+    "enabled": true,
+    "creditsPerDay": 30,
+    "threadsShare": 0.75,
+    "forumDomains": ["voz.vn", "otofun.net", "tinhte.vn", "webtretho.com", "reddit.com"]
+  },
+  "threadsApi": { "enabled": true, "searchType": "TOP", "maxQueriesPerDay": 2000, "lookbackDays": 30 },
+  "ignoreAccounts": ["cakebyvpbank"],
+  "retentionDays": 365
+}
