@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<title>Voice Radar</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<form id="login">
+  <h1>Voice Radar</h1>
+  <label for="password">Mật khẩu</label>
+  <input id="password" type="password" autocomplete="current-password" required autofocus>
+  <button class="primary">Mở</button>
+  <p id="login-msg" role="alert"></p>
+</form>
+<div id="app" hidden>
+  <header>
+    <h1>Voice Radar</h1>
+    <p id="updated"></p>
+    <button id="csv" type="button">Tải CSV</button>
+  </header>
+  <div id="filters">
+    <div id="presets" role="group" aria-label="Khoảng thời gian"></div>
+    <label class="date">Từ <input id="from" type="date"></label>
+    <label class="date">đến <input id="to" type="date"></label>
+    <select id="f-source" aria-label="Nguồn"></select>
+    <select id="f-topic" aria-label="Chủ đề"></select>
+    <select id="f-kind" aria-label="Loại"></select>
+    <input id="q" type="search" placeholder="Tìm trong nội dung" aria-label="Tìm trong nội dung">
+    <button id="reset" type="button">Bỏ lọc</button>
+  </div>
+  <main>
+    <section id="overview"><dl id="kpis"></dl><div><h2>Tóm tắt</h2><ul id="summary"></ul></div></section>
+    <section><h2 id="trend-title"></h2><div id="legend"></div><div id="trend"></div><p id="trend-note" class="note"></p>
+      <details><summary>Xem số liệu dạng bảng</summary><div id="table"></div></details></section>
+    <section id="split"><div><h2>Phàn nàn theo chủ đề</h2><div id="topics"></div></div><div><h2>Phàn nàn theo nguồn</h2><div id="sources"></div></div></section>
+    <section><div id="list-head"><h2 id="count"></h2><select id="sort" aria-label="Sắp xếp"><option value="urgent">Khẩn trước</option><option value="new">Mới nhất</option><option value="old">Cũ nhất</option></select></div>
+      <ul id="list"></ul><button id="more" type="button">Xem thêm</button></section>
+    <details id="health"><summary>Tình trạng nguồn dữ liệu</summary><ul id="status"></ul></details>
+  </main>
+</div>
+<div id="tip" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
